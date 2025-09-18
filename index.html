@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RecolheCert - Serviço de Coleta de Resíduos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --verde-principal: #2E8B57;
+            --verde-escuro: #1d5c39;
+            --verde-claro: #e8f5e9;
+            --branco: #ffffff;
+            --cinza-claro: #f5f5f5;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--cinza-claro);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background-color: var(--verde-principal);
+            color: var(--branco);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: var(--branco);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        nav ul li a:hover {
+            background-color: var(--verde-escuro);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            align-items: center;
+        }
+        
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-login {
+            background-color: transparent;
+            border: 1px solid var(--branco);
+            color: var(--branco);
+            margin-right: 10px;
+        }
+        
+        .btn-login:hover {
+            background-color: var(--branco);
+            color: var(--verde-principal);
+        }
+        
+        .btn-register {
+            background-color: var(--branco);
+            color: var(--verde-principal);
+        }
+        
+        .btn-register:hover {
+            background-color: var(--verde-claro);
+        }
+        
+        .hero {
+            background-color: var(--verde-principal);
+            color: var(--branco);
+            padding: 5rem 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        .btn-hero {
+            background-color: var(--branco);
+            color: var(--verde-principal);
+            padding: 12px 24px;
+            font-size: 1.1rem;
+            margin: 0 10px;
+        }
+        
+        .btn-hero:hover {
+            background-color: var(--verde-claro);
+        }
+        
+        .features {
+            padding: 4rem 0;
+            background-color: var(--branco);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--verde-principal);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            background-color: var(--cinza-claro);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--verde-principal);
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: var(--verde-escuro);
+        }
+        
+        .how-it-works {
+            padding: 4rem 0;
+            background-color: var(--verde-claro);
+        }
+        
+        .steps {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        
+        .step {
+            text-align: center;
+            width: 250px;
+            margin: 1rem;
+        }
+        
+        .step-number {
+            background-color: var(--verde-principal);
+            color: var(--branco);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        footer {
+            background-color: var(--verde-escuro);
+            color: var(--branco);
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 0.5rem;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Páginas internas */
+        .page {
+            display: none;
+            padding: 3rem 0;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        .login-form, .request-form {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: var(--branco);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--verde-principal);
+            color: var(--branco);
+            width: 100%;
+            padding: 12px;
+            font-size: 1.1rem;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--verde-escuro);
+        }
+        
+        .recycling-guide {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .guide-item {
+            background-color: var(--branco);
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .guide-header {
+            background-color: var(--verde-principal);
+            color: var(--branco);
+            padding: 1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .guide-content {
+            padding: 1.5rem;
+            display: none;
+        }
+        
+        .guide-content.active {
+            display: block;
+        }
+        
+        .collection-map {
+            height: 400px;
+            background-color: #eee;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--verde-claro);
+        }
+        
+        /* Responsividade */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .auth-buttons {
+                margin-top: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .steps {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--branco);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav ul {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+                margin-top: 1rem;
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-trash-alt"></i>
+                    RecolheCert
+                </div>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-link" data-page="home">Início</a></li>
+                        <li><a href="#" class="nav-link" data-page="login">Login</a></li>
+                        <li><a href="#" class="nav-link" data-page="request">Solicitar Coleta</a></li>
+                        <li><a href="#" class="nav-link" data-page="recycling">Guia de Reciclagem</a></li>
+                        <li><a href="#" class="nav-link" data-page="locations">Pontos de Coleta</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <button class="btn btn-login">Login</button>
+                    <button class="btn btn-register">Cadastrar</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>RecolheCert - Serviço de Coleta de Resíduos</h1>
+            <p>Solicite a coleta de lixo quando suas lixeiras estiverem cheias e contribua para uma Petrópolis mais limpa e sustentável.</p>
+            <div>
+                <button class="btn btn-hero">Solicitar Coleta</button>
+                <button class="btn btn-hero">Saiba Mais</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Nossos Serviços</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-trash"></i>
+                    </div>
+                    <h3>Solicitação de Coleta</h3>
+                    <p>Solicite a coleta de resíduos quando suas lixeiras estiverem cheias com apenas alguns cliques.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-recycle"></i>
+                    </div>
+                    <h3>Guia de Reciclagem</h3>
+                    <p>Aprenda a separar corretamente os resíduos e contribua para a preservação do meio ambiente.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Pontos de Coleta</h3>
+                    <p>Encontre os pontos de coleta mais próximos de sua residência para descarte adequado.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">Como Funciona</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Cadastre-se</h3>
+                    <p>Crie sua conta no RecolheCert informando seus dados básicos.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Solicite a Coleta</h3>
+                    <p>Informe quando suas lixeiras estiverem cheias e precise do serviço de coleta.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Acompanhe</h3>
+                    <p>Acompanhe em tempo real a rota dos coletores e quando chegarão ao local.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Páginas internas -->
+    <div id="login-page" class="page">
+        <div class="container">
+            <h2 class="section-title">Login</h2>
+            <div class="login-form">
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" placeholder="Seu e-mail cadastrado">
+                </div>
+                <div class="form-group">
+                    <label for="password">Senha</label>
+                    <input type="password" id="password" placeholder="Sua senha">
+                </div>
+                <button class="btn btn-primary">Entrar</button>
+                <p style="text-align: center; margin-top: 1rem;">
+                    Não tem uma conta? <a href="#" style="color: var(--verde-principal);">Cadastre-se aqui</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div id="request-page" class="page">
+        <div class="container">
+            <h2 class="section-title">Solicitar Coleta</h2>
+            <div class="request-form">
+                <div class="form-group">
+                    <label for="address">Endereço</label>
+                    <input type="text" id="address" placeholder="Seu endereço completo">
+                </div>
+                <div class="form-group">
+                    <label for="trash-type">Tipo de Resíduo</label>
+                    <select id="trash-type">
+                        <option value="">Selecione o tipo de resíduo</option>
+                        <option value="organico">Orgânico</option>
+                        <option value="reciclavel">Reciclável</option>
+                        <option value="eletronico">Eletrônico</option>
+                        <option value="entulho">Entulho</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="quantity">Quantidade de Lixeiras</label>
+                    <input type="number" id="quantity" min="1" max="10" placeholder="Número de lixeiras cheias">
+                </div>
+                <div class="form-group">
+                    <label for="notes">Observações</label>
+                    <textarea id="notes" rows="3" placeholder="Alguma informação adicional que precise nos informar"></textarea>
+                </div>
+                <button class="btn btn-primary">Solicitar Coleta</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="recycling-page" class="page">
+        <div class="container">
+            <h2 class="section-title">Guia de Reciclagem</h2>
+            <div class="recycling-guide">
+                <div class="guide-item">
+                    <div class="guide-header">
+                        <h3>Materiais Recicláveis</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="guide-content">
+                        <p>Papel: jornais, revistas, cadernos, folhas de papel, caixas de papelão</p>
+                        <p>Plástico: garrafas PET, embalagens de produtos de limpeza, sacolas, potes</p>
+                        <p>Vidro: garrafas, potes, frascos (desde que não estejam quebrados)</p>
+                        <p>Metal: latas de alumínio, latas de aço, tampas, ferragens</p>
+                    </div>
+                </div>
+                <div class="guide-item">
+                    <div class="guide-header">
+                        <h3>Materiais Não Recicláveis</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="guide-content">
+                        <p>Papel: papel higiênico, lenços de papel, papéis engordurados</p>
+                        <p>Plástico: embalagens metalizadas (como de salgadinhos), esponjas de limpeza</p>
+                        <p>Vidro: espelhos, cristal, cerâmica, porcelana, lâmpadas</p>
+                        <p>Outros: clipes, grampos, esponjas de aço, latas de tinta ou verniz</p>
+                    </div>
+                </div>
+                <div class="guide-item">
+                    <div class="guide-header">
+                        <h3>Como Separar Corretamente</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="guide-content">
+                        <p>1. Lave as embalagens para remover resíduos de alimentos</p>
+                        <p>2. Retire tampas e rótulos quando possível</p>
+                        <p>3. Amasse as embalagens para ocupar menos espaço</p>
+                        <p>4. Separe por categorias: papel, plástico, vidro e metal</p>
+                        <p>5. Armazene em locais secos até o momento da coleta</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="locations-page" class="page">
+        <div class="container">
+            <h2 class="section-title">Pontos de Coleta</h2>
+            <div class="collection-map">
+                <p>Mapa interativo com os pontos de coleta próximos</p>
+            </div>
+            <div class="locations-list">
+                <div class="feature-card">
+                    <h3>Centro de Coleta Centro</h3>
+                    <p>Rua do Imperador, 100 - Centro</p>
+                    <p>Segunda a Sábado, 8h às 18h</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Ecoponto Quitandinha</h3>
+                    <p>Av. Ayrton Senna, 500 - Quitandinha</p>
+                    <p>Terça a Domingo, 9h às 17h</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Posto de Coleta Itaipava</h3>
+                    <p>Estrada União e Indústria, 10000 - Itaipava</p>
+                    <p>Quarta a Segunda, 8h às 16h</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>RecolheCert</h3>
+                    <p>Serviço de coleta de resíduos para os cidadãos de Petrópolis</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contato</h3>
+                    <p><i class="fas fa-phone"></i> (24) 2233-4455</p>
+                    <p><i class="fas fa-envelope"></i> contato@recolhecert.com.br</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Links Rápidos</h3>
+                    <p><a href="#">Solicitar Coleta</a></p>
+                    <p><a href="#">Guia de Reciclagem</a></p>
+                    <p><a href="#">Pontos de Coleta</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 RecolheCert - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navegação entre páginas
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const pageId = this.getAttribute('data-page');
+                
+                // Esconder todas as páginas
+                document.querySelectorAll('.page').forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Mostrar a página selecionada
+                if (pageId === 'home') {
+                    document.querySelector('.hero').style.display = 'block';
+                    document.querySelector('.features').style.display = 'block';
+                    document.querySelector('.how-it-works').style.display = 'block';
+                } else {
+                    document.querySelector('.hero').style.display = 'none';
+                    document.querySelector('.features').style.display = 'none';
+                    document.querySelector('.how-it-works').style.display = 'none';
+                    
+                    document.getElementById(`${pageId}-page`).classList.add('active');
+                }
+            });
+        });
+        
+        // Menu mobile
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('nav ul').classList.toggle('show');
+        });
+        
+        // Guia de reciclagem acordeão
+        document.querySelectorAll('.guide-header').forEach(header => {
+            header.addEventListener('click', function() {
+                const content = this.nextElementSibling;
+                content.classList.toggle('active');
+                
+                const icon = this.querySelector('i');
+                if (content.classList.contains('active')) {
+                    icon.classList.remove('fa-chevron-down');
+                    icon.classList.add('fa-chevron-up');
+                } else {
+                    icon.classList.remove('fa-chevron-up');
+                    icon.classList.add('fa-chevron-down');
+                }
+            });
+        });
+        
+        // Botões de login/cadastro
+        document.querySelector('.btn-login').addEventListener('click', function() {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById('login-page').classList.add('active');
+            document.querySelector('.hero').style.display = 'none';
+            document.querySelector('.features').style.display = 'none';
+            document.querySelector('.how-it-works').style.display = 'none';
+        });
+        
+        document.querySelector('.btn-register').addEventListener('click', function() {
+            alert('Redirecionando para página de cadastro...');
+        });
+        
+        document.querySelectorAll('.btn-hero')[0].addEventListener('click', function() {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById('request-page').classList.add('active');
+            document.querySelector('.hero').style.display = 'none';
+            document.querySelector('.features').style.display = 'none';
+            document.querySelector('.how-it-works').style.display = 'none';
+        });
+    </script>
+</body>
+</html>
